@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITU LMS — Student Learning Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <div id="auth-section" class="auth-container">
+    <div class="auth-card">
+      <div class="brand-badge">ITU</div>
+      <h1>ITU LMS Portal</h1>
+      <p class="subtitle">Student-developed LMS for Information Technology University</p>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="tab-btn active" type="button">Login</button>
+        <button id="tab-register" class="tab-btn" type="button">Register</button>
+      </div>
+
+      <form id="auth-form">
+        <div id="name-group" class="form-group hidden">
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" placeholder="e.g., Ali Ahmed" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Email</label>
+          <input type="email" id="auth-email" placeholder="student@itu.edu.pk" required />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" placeholder="Enter password" required />
+        </div>
+        <button type="submit" id="auth-submit-btn" class="btn-primary full-width">Login</button>
+      </form>
+      <p id="auth-error" class="error-text hidden"></p>
+    </div>
+  </div>
+
+  
+  <div id="app-section" class="app-layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge small">ITU</div>
+        <div>
+          <h2>ITU LMS</h2>
+          <span class="user-role">Student Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="courses">Courses</button>
+        <button class="nav-item" data-view="assignments">Assignments</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <strong id="user-display-name">Student</strong>
+          <small id="user-display-email">student@itu.edu.pk</small>
+        </div>
+        <button id="logout-btn" class="btn-outline full-width">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 id="page-title">Dashboard</h2>
+        <button id="mobile-menu-btn" class="btn-outline mobile-only">Menu</button>
+      </header>
+
+      
+      <section id="view-dashboard" class="view-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Enrolled Courses</h3>
+            <p id="stat-courses" class="stat-number">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Pending Assignments</h3>
+            <p id="stat-pending" class="stat-number">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Completed Assignments</h3>
+            <p id="stat-completed" class="stat-number">0</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Your Courses</h3>
+              <button class="btn-link" onclick="switchView('courses')">Manage All →</button>
+            </div>
+            <div id="dashboard-courses-list" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Upcoming Assignments</h3>
+              <button class="btn-link" onclick="switchView('assignments')">View All →</button>
+            </div>
+            <div id="dashboard-assignments-list" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="view-courses" class="view-section hidden">
+        <div class="card form-card">
+          <h3>Add New Course</h3>
+          <form id="course-form" class="grid-form">
+            <input type="text" id="course-name" placeholder="Course Name (e.g., ICT & AI)" required />
+            <input type="text" id="course-code" placeholder="Course Code (e.g., CS150)" required />
+            <input type="text" id="course-instructor" placeholder="Instructor Name" required />
+            <textarea id="course-desc" placeholder="Course Description" rows="2" required></textarea>
+            <button type="submit" class="btn-primary">Add Course</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Available Courses</h3>
+          <div id="courses-grid" class="courses-grid"></div>
+        </div>
+      </section>
+
+      
+      <section id="view-course-details" class="view-section hidden">
+        <button class="btn-link back-btn" onclick="switchView('courses')">← Back to Courses</button>
+        <div class="card detail-header">
+          <span id="detail-course-code" class="badge">CS150</span>
+          <h2 id="detail-course-name">Course Name</h2>
+          <p class="instructor-label">Instructor: <strong id="detail-course-instructor">Name</strong></p>
+          <p id="detail-course-desc" class="muted-text">Course description goes here.</p>
+        </div>
+
+        <div class="card">
+          <h3>Course Assignments</h3>
+          <div id="detail-assignments-list" class="item-list"></div>
+        </div>
+      </section>
+
+      
+      <section id="view-assignments" class="view-section hidden">
+        <div class="card form-card">
+          <h3>Create Assignment</h3>
+          <form id="assignment-form" class="grid-form">
+            <select id="assign-course" required>
+              <option value="">Select Course</option>
+            </select>
+            <input type="text" id="assign-title" placeholder="Assignment Title" required />
+            <input type="date" id="assign-deadline" required />
+            <textarea id="assign-desc" placeholder="Assignment Description" rows="2" required></textarea>
+            <button type="submit" class="btn-primary">Add Assignment</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>All Assignments</h3>
+          <div id="assignments-list" class="item-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
